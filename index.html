@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alex Rivera — Full-Stack Web Developer building modern, responsive, and accessible digital experiences." />
+  <meta name="keywords" content="web developer, frontend, React, JavaScript, portfolio" />
+  <meta name="author" content="Alex Rivera" />
+  <meta property="og:title" content="Alex Rivera | Web Developer" />
+  <meta property="og:description" content="Full-Stack Web Developer building modern digital experiences." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alexrivera.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex Rivera | Web Developer" />
+  <link rel="canonical" href="https://alexrivera.dev" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="styles/base/reset.css" />
+  <link rel="stylesheet" href="styles/base/variables.css" />
+  <link rel="stylesheet" href="styles/base/typography.css" />
+  <link rel="stylesheet" href="styles/base/global.css" />
+  <link rel="stylesheet" href="styles/themes/dark.css" />
+  <link rel="stylesheet" href="styles/themes/light.css" />
+  <link rel="stylesheet" href="styles/utilities/animations.css" />
+  <link rel="stylesheet" href="styles/utilities/helpers.css" />
+  <link rel="stylesheet" href="styles/utilities/responsive.css" />
+  <link rel="stylesheet" href="styles/components/buttons.css" />
+  <link rel="stylesheet" href="styles/components/cards.css" />
+  <link rel="stylesheet" href="styles/components/badges.css" />
+  <link rel="stylesheet" href="styles/components/modal.css" />
+  <link rel="stylesheet" href="styles/components/tooltip.css" />
+  <link rel="stylesheet" href="styles/components/loader.css" />
+  <link rel="stylesheet" href="styles/components/progress.css" />
+  <link rel="stylesheet" href="styles/components/toast.css" />
+  <link rel="stylesheet" href="styles/sections/navbar.css" />
+  <link rel="stylesheet" href="styles/sections/hero.css" />
+  <link rel="stylesheet" href="styles/sections/about.css" />
+  <link rel="stylesheet" href="styles/sections/skills.css" />
+  <link rel="stylesheet" href="styles/sections/projects.css" />
+  <link rel="stylesheet" href="styles/sections/timeline.css" />
+  <link rel="stylesheet" href="styles/sections/testimonials.css" />
+  <link rel="stylesheet" href="styles/sections/contact.css" />
+  <link rel="stylesheet" href="styles/sections/footer.css" />
+  <title>Alex Rivera | Web Developer</title>
+</head>
+<body>
+  <!-- Page Loader -->
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" role="progressbar" aria-label="Page scroll progress"></div>
+
+  <!-- Skip to main content (accessibility) -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar__container">
+      <a href="#home" class="navbar__logo" aria-label="Home">
+        <span class="logo-bracket">&lt;</span>AR<span class="logo-bracket">/&gt;</span>
+      </a>
+      <button class="navbar__hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="navbar__menu" id="nav-menu" role="menubar">
+        <li role="none"><a href="#home"     class="navbar__link" role="menuitem">Home</a></li>
+        <li role="none"><a href="#about"    class="navbar__link" role="menuitem">About</a></li>
+        <li role="none"><a href="#skills"   class="navbar__link" role="menuitem">Skills</a></li>
+        <li role="none"><a href="#projects" class="navbar__link" role="menuitem">Projects</a></li>
+        <li role="none"><a href="#timeline" class="navbar__link" role="menuitem">Journey</a></li>
+        <li role="none"><a href="#contact"  class="navbar__link" role="menuitem">Contact</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+          <span class="theme-icon theme-icon--sun">☀️</span>
+          <span class="theme-icon theme-icon--moon">🌙</span>
+        </button>
+        <a href="assets/resume.pdf" class="btn btn--outline btn--sm" download aria-label="Download Resume PDF">Resume ↓</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero" aria-label="Introduction">
+      <div class="hero__bg-grid" aria-hidden="true"></div>
+      <div class="hero__particles" id="particles" aria-hidden="true"></div>
+      <div class="container hero__container">
+        <div class="hero__content">
+          <p class="hero__greeting animate-slide-up">Hello, I'm</p>
+          <h1 class="hero__name animate-slide-up delay-1">Alex Rivera</h1>
+          <div class="hero__typewriter animate-slide-up delay-2">
+            <span class="typewriter-prefix">I build </span>
+            <span class="typewriter-text" id="typewriter" aria-live="polite"></span>
+            <span class="typewriter-cursor" aria-hidden="true">|</span>
+          </div>
+          <p class="hero__bio animate-slide-up delay-3">
+            Full-stack developer passionate about crafting performant, accessible, and visually engaging web experiences. 
+            I turn complex problems into elegant solutions.
+          </p>
+          <div class="hero__cta animate-slide-up delay-4">
+            <a href="#projects" class="btn btn--primary btn--lg">View My Work</a>
+            <a href="#contact"  class="btn btn--ghost btn--lg">Get In Touch</a>
+          </div>
+          <div class="hero__social animate-slide-up delay-5" aria-label="Social links">
+            <a href="https://github.com"   target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+              <img src="assets/icons/github.svg" alt="" aria-hidden="true" width="22" height="22" /> GitHub
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+              <img src="assets/icons/linkedin.svg" alt="" aria-hidden="true" width="22" height="22" /> LinkedIn
+            </a>
+            <a href="https://twitter.com"  target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter">
+              <img src="assets/icons/twitter.svg" alt="" aria-hidden="true" width="22" height="22" /> Twitter
+            </a>
+          </div>
+        </div>
+        <div class="hero__visual animate-fade-in delay-3" aria-hidden="true">
+          <div class="hero__avatar-wrapper">
+            <div class="hero__avatar-ring"></div>
+            <img src="assets/images/avatars/profile.png" alt="Alex Rivera" class="hero__avatar" width="320" height="320" loading="eager" />
+            <div class="hero__avatar-badge">
+              <span class="status-dot"></span> Available for work
+            </div>
+          </div>
+          <div class="hero__stats">
+            <div class="stat-card"><span class="stat-number" data-target="3">0</span><span class="stat-label">Years Exp.</span></div>
+            <div class="stat-card"><span class="stat-number" data-target="24">0</span><span class="stat-label">Projects</span></div>
+            <div class="stat-card"><span class="stat-number" data-target="12">0</span><span class="stat-label">Clients</span></div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-arrow"></span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section" aria-label="About Me">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Get to know me</span>
+          <h2 class="section-title">About <span class="text-accent">Me</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+        <div class="about__grid">
+          <div class="about__image-wrap reveal-left">
+            <div class="about__image-frame">
+              <img src="assets/images/avatars/about.png" alt="Alex working at a desk" class="about__image" width="480" height="560" loading="lazy" />
+              <div class="about__image-decoration" aria-hidden="true"></div>
+            </div>
+            <div class="about__quick-info">
+              <div class="quick-info-item">
+                <span class="quick-info-icon">📍</span>
+                <span>San Francisco, CA</span>
+              </div>
+              <div class="quick-info-item">
+                <span class="quick-info-icon">🎓</span>
+                <span>CS Graduate</span>
+              </div>
+              <div class="quick-info-item">
+                <span class="quick-info-icon">💼</span>
+                <span>Open to Opportunities</span>
+              </div>
+              <div class="quick-info-item">
+                <span class="quick-info-icon">🌐</span>
+                <span>alexrivera.dev</span>
+              </div>
+            </div>
+          </div>
+          <div class="about__content reveal-right">
+            <h3 class="about__subtitle">Who I Am</h3>
+            <p class="about__text">
+              I'm a self-taught full-stack developer with 3 years of hands-on experience building real-world 
+              web applications. My journey began when I built my first website at 19 — a local bakery site 
+              for a friend — and I've been hooked ever since.
+            </p>
+            <p class="about__text">
+              I specialize in the JavaScript ecosystem — React on the frontend, Node.js on the backend — 
+              and I care deeply about accessibility, performance, and clean code. I believe great software 
+              is invisible: it just works, beautifully.
+            </p>
+            <p class="about__text">
+              When I'm not coding, you'll find me contributing to open source, writing technical blog posts, 
+              or hiking trails around the Bay Area.
+            </p>
+            <div class="about__values">
+              <div class="value-chip">⚡ Performance-first</div>
+              <div class="value-chip">♿ Accessibility</div>
+              <div class="value-chip">🧹 Clean Code</div>
+              <div class="value-chip">🔁 Continuous Learner</div>
+            </div>
+            <div class="about__actions">
+              <a href="#contact" class="btn btn--primary">Let's Talk</a>
+              <a href="assets/resume.pdf" class="btn btn--outline" download>Download CV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section section--alt" aria-label="Skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">What I work with</span>
+          <h2 class="section-title">My <span class="text-accent">Skills</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+        <div class="skills__filter" role="tablist" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+          <button class="filter-btn" data-filter="backend"  role="tab" aria-selected="false">Backend</button>
+          <button class="filter-btn" data-filter="tools"    role="tab" aria-selected="false">Tools</button>
+          <button class="filter-btn" data-filter="design"   role="tab" aria-selected="false">Design</button>
+        </div>
+        <div class="skills__grid" id="skills-grid" role="tabpanel">
+          <!-- Populated by js/components/skills-grid.js -->
+        </div>
+        <div class="skills__progress-section">
+          <h3 class="skills__progress-title">Core Proficiencies</h3>
+          <div id="skills-progress" class="skills__progress-list">
+            <!-- Populated by js/components/skills-progress.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section" aria-label="Projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Things I've built</span>
+          <h2 class="section-title">Featured <span class="text-accent">Projects</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+        <div class="projects__filter" role="tablist" aria-label="Filter projects by technology">
+          <button class="filter-btn active" data-filter="all"        role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="react"     role="tab" aria-selected="false">React</button>
+          <button class="filter-btn" data-filter="node"      role="tab" aria-selected="false">Node.js</button>
+          <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
+          <button class="filter-btn" data-filter="api"       role="tab" aria-selected="false">API</button>
+        </div>
+        <div class="projects__grid" id="projects-grid">
+          <!-- Populated by js/components/projects-grid.js -->
+        </div>
+        <div class="projects__cta">
+          <a href="https://github.com/alexrivera" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--lg">
+            View All on GitHub →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__content">
+        <button class="modal__close" aria-label="Close modal">&times;</button>
+        <div id="modal-body" class="modal__body">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline / Journey Section -->
+    <section id="timeline" class="timeline section section--alt" aria-label="My Journey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How I got here</span>
+          <h2 class="section-title">My <span class="text-accent">Journey</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+        <div class="timeline__track" id="timeline-track">
+          <!-- Populated by js/components/timeline.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section" aria-label="Testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Kind words</span>
+          <h2 class="section-title">What People <span class="text-accent">Say</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+        <div class="testimonials__slider" id="testimonials-slider" role="list">
+          <!-- Populated by js/components/testimonials.js -->
+        </div>
+        <div class="testimonials__dots" id="testimonials-dots" role="tablist" aria-label="Testimonial navigation"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section section--alt" aria-label="Contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Let's connect</span>
+          <h2 class="section-title">Get In <span class="text-accent">Touch</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+        </div>
+        <div class="contact__grid">
+          <div class="contact__info reveal-left">
+            <p class="contact__intro">
+              I'm currently open to freelance projects and full-time opportunities. 
+              Have an idea, a project, or just want to say hi? My inbox is always open.
+            </p>
+            <div class="contact__channels">
+              <a href="mailto:alex@alexrivera.dev" class="contact-channel">
+                <span class="contact-channel__icon">📧</span>
+                <div><strong>Email</strong><span>alex@alexrivera.dev</span></div>
+              </a>
+              <a href="tel:+14155551234" class="contact-channel">
+                <span class="contact-channel__icon">📞</span>
+                <div><strong>Phone</strong><span>+1 (415) 555-1234</span></div>
+              </a>
+              <div class="contact-channel">
+                <span class="contact-channel__icon">📍</span>
+                <div><strong>Location</strong><span>San Francisco, CA</span></div>
+              </div>
+            </div>
+            <div class="contact__social" aria-label="Social media links">
+              <a href="https://github.com"   target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                <img src="assets/icons/github.svg" alt="GitHub" width="20" height="20" />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                <img src="assets/icons/linkedin.svg" alt="LinkedIn" width="20" height="20" />
+              </a>
+              <a href="https://twitter.com"  target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Twitter">
+                <img src="assets/icons/twitter.svg" alt="Twitter" width="20" height="20" />
+              </a>
+            </div>
+          </div>
+          <div class="contact__form-wrap reveal-right">
+            <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="form-label">Full Name <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" autocomplete="name" required aria-required="true" />
+                  <span class="form-error" id="name-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Email Address <span class="required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" autocomplete="email" required aria-required="true" />
+                  <span class="form-error" id="email-error" role="alert"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Project inquiry" required aria-required="true" />
+                <span class="form-error" id="subject-error" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="budget" class="form-label">Budget Range</label>
+                <select id="budget" name="budget" class="form-input form-select">
+                  <option value="">Select a range (optional)</option>
+                  <option value="< $1k">Under $1,000</option>
+                  <option value="$1k-$5k">$1,000 – $5,000</option>
+                  <option value="$5k-$10k">$5,000 – $10,000</option>
+                  <option value="> $10k">$10,000+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your project…" rows="5" required aria-required="true"></textarea>
+                <span class="form-error" id="message-error" role="alert"></span>
+                <span class="form-char-count" id="char-count" aria-live="polite">0 / 500</span>
+              </div>
+              <div class="form-group form-group--checkbox">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="privacy" name="privacy" required aria-required="true" />
+                  <span>I agree to the <a href="pages/privacy.html">Privacy Policy</a></span>
+                </label>
+                <span class="form-error" id="privacy-error" role="alert"></span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg btn--full" id="submit-btn">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loader" aria-hidden="true"></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#home" class="footer__logo" aria-label="Home">
+            <span class="logo-bracket">&lt;</span>AR<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p class="footer__tagline">Building the web, one component at a time.</p>
+        </div>
+        <div class="footer__links">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__nav">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h3 class="footer__heading">Projects</h3>
+          <ul class="footer__nav">
+            <li><a href="#projects" data-filter="react">React Apps</a></li>
+            <li><a href="#projects" data-filter="fullstack">Full-Stack</a></li>
+            <li><a href="#projects" data-filter="api">API Projects</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h3 class="footer__heading">Connect</h3>
+          <ul class="footer__nav">
+            <li><a href="https://github.com"   target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://twitter.com"  target="_blank" rel="noopener noreferrer">Twitter</a></li>
+            <li><a href="pages/blog.html">Blog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; <span id="footer-year"></span> Alex Rivera. All rights reserved.</p>
+        <div class="footer__legal">
+          <a href="pages/privacy.html">Privacy Policy</a>
+          <a href="pages/terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scroll-to-top Button -->
+  <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top" hidden>↑</button>
+
+  <!-- JavaScript — load order matters -->
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/debounce.js"></script>
+  <script src="js/utils/throttle.js"></script>
+  <script src="js/utils/observer.js"></script>
+  <script src="js/utils/fetcher.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/validators/form-validator.js"></script>
+  <script src="js/animations/typewriter.js"></script>
+  <script src="js/animations/counter.js"></script>
+  <script src="js/animations/particles.js"></script>
+  <script src="js/animations/reveal.js"></script>
+  <script src="js/handlers/theme.js"></script>
+  <script src="js/handlers/navbar.js"></script>
+  <script src="js/handlers/scroll.js"></script>
+  <script src="js/components/skills-grid.js"></script>
+  <script src="js/components/skills-progress.js"></script>
+  <script src="js/components/projects-grid.js"></script>
+  <script src="js/components/project-modal.js"></script>
+  <script src="js/components/timeline.js"></script>
+  <script src="js/components/testimonials.js"></script>
+  <script src="js/components/contact-form.js"></script>
+  <script src="js/components/toast.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/testimonials.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

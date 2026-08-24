@@ -1,0 +1,11 @@
+[data-theme='dark'] {
+  --clr-bg:          #070A1F;
+  --clr-bg-secondary:#0D1033;
+  --clr-surface:     #1C224F;
+  --clr-surface-alt: #0D1033;
+  --clr-border:      rgba(176,183,212,0.15);
+  --clr-border-strong:rgba(176,183,212,0.3);
+  --clr-text:        #E8EAF6;
+  --clr-text-muted:  #8890B8;
+  --clr-heading:     #F8F9FF;
+}

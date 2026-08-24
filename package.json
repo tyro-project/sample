@@ -1,0 +1,26 @@
+{
+  "name": "portfolio-website",
+  "version": "1.0.0",
+  "description": "Personal portfolio website — HTML, CSS, Vanilla JS",
+  "author": "Alex Rivera <alex@alexrivera.dev>",
+  "license": "MIT",
+  "homepage": "https://alexrivera.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexrivera/portfolio-website"
+  },
+  "scripts": {
+    "start":    "npx serve . --listen 8080",
+    "build":    "bash scripts/build.sh",
+    "validate": "bash scripts/validate.sh",
+    "test":     "jest tests/unit/",
+    "test:watch":"jest --watch tests/unit/"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  },
+  "keywords": ["portfolio","web-development","html","css","javascript","responsive"]
+}

@@ -1,0 +1,4 @@
+.testimonials__slider { display:flex; gap:var(--space-6); overflow:hidden; }
+.testimonials__dots  { display:flex; justify-content:center; gap:var(--space-2); margin-top:var(--space-8); }
+.testimonial-dot { width:8px; height:8px; border-radius:50%; background:var(--clr-border); border:none; cursor:pointer; padding:0; transition:all var(--dur-fast); }
+.testimonial-dot.active { background:var(--clr-accent); width:24px; border-radius:var(--radius-full); }

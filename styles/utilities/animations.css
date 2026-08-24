@@ -1,0 +1,37 @@
+/* ── Keyframes ── */
+@keyframes fadeIn    { from{opacity:0}    to{opacity:1} }
+@keyframes slideUp   { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:none} }
+@keyframes slideLeft { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:none} }
+@keyframes slideRight{ from{opacity:0;transform:translateX(40px)}  to{opacity:1;transform:none} }
+@keyframes scaleIn   { from{opacity:0;transform:scale(0.9)}         to{opacity:1;transform:scale(1)} }
+@keyframes blink     { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes spin      { to{transform:rotate(360deg)} }
+@keyframes pulse     { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes float     { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes shimmer   { from{background-position:-200% 0} to{background-position:200% 0} }
+
+/* ── Animation Classes ── */
+.animate-fade-in  { animation: fadeIn   var(--dur-slow) var(--ease-default) both; }
+.animate-slide-up { animation: slideUp  var(--dur-slow) var(--ease-default) both; }
+.animate-scale-in { animation: scaleIn  var(--dur-slow) var(--ease-spring) both; }
+
+/* ── Delay Helpers ── */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
+.delay-5 { animation-delay: 0.65s; }
+
+/* ── Scroll Reveal ── */
+.reveal-left, .reveal-right, .reveal-up {
+  opacity: 0;
+  transition: opacity var(--dur-slower) var(--ease-default),
+              transform var(--dur-slower) var(--ease-default);
+}
+.reveal-left  { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal-up    { transform: translateY(40px); }
+.is-revealed  { opacity:1 !important; transform:none !important; }
+
+/* ── Typewriter Cursor ── */
+.typewriter-cursor { animation: blink 1s step-end infinite; color: var(--clr-accent); }

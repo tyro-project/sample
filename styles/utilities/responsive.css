@@ -1,0 +1,17 @@
+/* ── Breakpoints:  sm 480 | md 768 | lg 1024 | xl 1280 ── */
+@media (max-width:768px) {
+  :root { --section-pad-y: var(--space-16); --container-pad: var(--space-4); }
+  .hide-mobile { display:none !important; }
+}
+@media (min-width:769px) {
+  .hide-desktop { display:none !important; }
+}
+@media (max-width:480px) {
+  h1 { font-size: var(--fs-3xl); }
+  h2 { font-size: var(--fs-2xl); }
+}
+@media (min-width:1024px) {
+  .lg-grid-2 { grid-template-columns:repeat(2,1fr); }
+  .lg-grid-3 { grid-template-columns:repeat(3,1fr); }
+  .lg-grid-4 { grid-template-columns:repeat(4,1fr); }
+}

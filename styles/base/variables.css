@@ -1,0 +1,90 @@
+:root {
+  --clr-accent: #6C63FF;
+  --clr-accent-light: #8B85FF;
+  --clr-accent-dark: #4A42D6;
+  --clr-accent-glow: rgba(108,99,255,0.25);
+
+  --clr-neutral-50:  #F8F9FF;
+  --clr-neutral-100: #EEF0F8;
+  --clr-neutral-200: #D8DCF0;
+  --clr-neutral-300: #B0B7D4;
+  --clr-neutral-500: #60699A;
+  --clr-neutral-700: #2D3566;
+  --clr-neutral-800: #1C224F;
+  --clr-neutral-900: #0D1033;
+  --clr-neutral-950: #070A1F;
+
+  --clr-success: #22C55E;
+  --clr-warning: #F59E0B;
+  --clr-error:   #EF4444;
+  --clr-info:    #3B82F6;
+
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --fs-xs:  0.75rem;
+  --fs-sm:  0.875rem;
+  --fs-base:1rem;
+  --fs-md:  1.125rem;
+  --fs-lg:  1.25rem;
+  --fs-xl:  1.5rem;
+  --fs-2xl: 1.875rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 3rem;
+  --fs-5xl: 3.75rem;
+  --fs-6xl: 4.5rem;
+
+  --fw-light:   300;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:    700;
+  --fw-black:   900;
+
+  --lh-tight:   1.2;
+  --lh-normal:  1.6;
+  --lh-relaxed: 1.75;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10:2.5rem;
+  --space-12:3rem;
+  --space-16:4rem;
+  --space-20:5rem;
+  --space-24:6rem;
+
+  --container-max: 1200px;
+  --container-pad: var(--space-6);
+  --section-pad-y: var(--space-24);
+
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+  --radius-full:9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.12);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.22);
+  --shadow-accent: 0 0 32px var(--clr-accent-glow);
+
+  --ease-default: cubic-bezier(0.4,0,0.2,1);
+  --ease-spring:  cubic-bezier(0.34,1.56,0.64,1);
+
+  --dur-fast:  150ms;
+  --dur-normal:300ms;
+  --dur-slow:  500ms;
+  --dur-slower:800ms;
+
+  --z-raised: 10;
+  --z-overlay:100;
+  --z-modal:  200;
+  --z-toast:  300;
+  --z-loader: 400;
+}

@@ -1,0 +1,96 @@
+/**
+ * data/projects.js
+ * Project data consumed by js/components/projects-grid.js
+ */
+window.PROJECTS_DATA = [
+  {
+    id: 'devflow',
+    title: 'DevFlow',
+    subtitle: 'Full-Stack Project Management App',
+    description: 'A Jira-like project management tool built with React, Node.js, and MongoDB. Features drag-and-drop Kanban boards, real-time collaboration via WebSockets, JWT authentication, and a rich text editor for issue descriptions.',
+    longDescription: 'DevFlow started as a personal pain-point: existing tools were too bloated. I built a lean alternative with a React DnD Kanban board, real-time updates using Socket.io, and a REST API built with Express and MongoDB. The app includes role-based access control, email notifications via Nodemailer, and full test coverage with Jest and React Testing Library.',
+    image: 'assets/images/projects/devflow.png',
+    tags: ['react','node','mongodb','socket.io','jest'],
+    category: ['react','node','fullstack'],
+    liveUrl: 'https://devflow-demo.vercel.app',
+    githubUrl: 'https://github.com/alexrivera/devflow',
+    featured: true,
+    year: 2024,
+    highlights: ['Real-time Kanban with drag-and-drop','JWT + refresh token auth','WebSocket notifications','98% Lighthouse score']
+  },
+  {
+    id: 'weatherwise',
+    title: 'WeatherWise',
+    subtitle: 'Intelligent Weather Dashboard',
+    description: 'A weather app consuming the OpenWeather API with 5-day forecasts, interactive maps, and hourly breakdowns. Supports geolocation, city search with autocomplete, and PWA offline support.',
+    longDescription: 'WeatherWise uses the OpenWeather and MapBox APIs to deliver rich, visual weather data. Built with vanilla JavaScript and CSS Grid, it achieves a 100 Lighthouse performance score. The Service Worker enables full offline capability and installable PWA experience.',
+    image: 'assets/images/projects/weatherwise.png',
+    tags: ['javascript','api','css','pwa'],
+    category: ['api'],
+    liveUrl: 'https://weatherwise-demo.netlify.app',
+    githubUrl: 'https://github.com/alexrivera/weatherwise',
+    featured: true,
+    year: 2024,
+    highlights: ['100 Lighthouse performance','PWA with offline support','Geolocation + city search','MapBox interactive maps']
+  },
+  {
+    id: 'shopkart',
+    title: 'ShopKart',
+    subtitle: 'E-Commerce Platform',
+    description: 'Full-stack e-commerce store with Stripe payments, product filtering, cart persistence, admin dashboard, and order management. Built with Next.js and PostgreSQL.',
+    longDescription: 'ShopKart is a production-ready e-commerce platform built on Next.js 14 with server components, Stripe for payments, and a PostgreSQL database managed with Prisma ORM. Features include a dynamic product catalog with filtering/sorting, persistent cart via localStorage, a complete checkout flow, order history, and an admin dashboard for inventory management.',
+    image: 'assets/images/projects/shopkart.png',
+    tags: ['nextjs','react','postgresql','stripe','prisma'],
+    category: ['react','fullstack'],
+    liveUrl: 'https://shopkart-demo.vercel.app',
+    githubUrl: 'https://github.com/alexrivera/shopkart',
+    featured: true,
+    year: 2023,
+    highlights: ['Stripe payment integration','Admin dashboard & analytics','Prisma ORM + PostgreSQL','Next.js 14 server components']
+  },
+  {
+    id: 'codelab',
+    title: 'CodeLab',
+    subtitle: 'In-Browser Code Editor',
+    description: 'A browser-based multi-language code editor with syntax highlighting, live preview, and shareable snippet URLs. Supports HTML/CSS/JS and Python via Pyodide.',
+    longDescription: 'CodeLab is an interactive code editor using CodeMirror 6 for syntax highlighting and Pyodide for in-browser Python execution. Users can write HTML/CSS/JS and see a live iframe preview, or run Python with full standard library access. Snippets are encoded into shareable URLs.',
+    image: 'assets/images/projects/codelab.png',
+    tags: ['javascript','codemirror','pyodide','css'],
+    category: ['api'],
+    liveUrl: 'https://codelab-demo.netlify.app',
+    githubUrl: 'https://github.com/alexrivera/codelab',
+    featured: false,
+    year: 2023,
+    highlights: ['CodeMirror 6 integration','In-browser Python (Pyodide)','Shareable snippet URLs','Multi-language support']
+  },
+  {
+    id: 'budgeto',
+    title: 'Budgeto',
+    subtitle: 'Personal Finance Tracker',
+    description: 'A personal finance dashboard with expense categorization, monthly budgets, visual charts using Chart.js, and CSV import/export.',
+    longDescription: 'Budgeto helps users track income and expenses across custom categories, set monthly budgets, and visualize spending trends with interactive Chart.js graphs. Data persists in IndexedDB for privacy. CSV import makes migration from spreadsheets painless.',
+    image: 'assets/images/projects/budgeto.png',
+    tags: ['react','chartjs','indexeddb','csv'],
+    category: ['react'],
+    liveUrl: 'https://budgeto-demo.vercel.app',
+    githubUrl: 'https://github.com/alexrivera/budgeto',
+    featured: false,
+    year: 2023,
+    highlights: ['IndexedDB local-first storage','Chart.js spending analytics','CSV import/export','Custom budget categories']
+  },
+  {
+    id: 'apihub',
+    title: 'APIHub',
+    subtitle: 'REST API Testing Tool',
+    description: 'A Postman-lite REST API testing tool built as a single-page app. Supports GET/POST/PUT/DELETE requests, custom headers, body editors, and response history.',
+    longDescription: 'APIHub is a lightweight API testing client that runs entirely in the browser. It supports full CRUD request methods, JSON/form-data bodies, custom headers, and response visualization with syntax highlighting. Request history is saved to localStorage. Built with vanilla JS for zero-dependency performance.',
+    image: 'assets/images/projects/apihub.png',
+    tags: ['javascript','css','api','localstorage'],
+    category: ['api'],
+    liveUrl: 'https://apihub-demo.netlify.app',
+    githubUrl: 'https://github.com/alexrivera/apihub',
+    featured: false,
+    year: 2022,
+    highlights: ['Zero dependencies','Request history','Custom headers & body','Response syntax highlighting']
+  },
+];

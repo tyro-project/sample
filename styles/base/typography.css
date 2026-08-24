@@ -1,0 +1,37 @@
+/* ── Google Fonts Import ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--clr-text);
+  font-weight: var(--fw-regular);
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: var(--font-display);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  color: var(--clr-heading);
+}
+
+h1 { font-size: clamp(var(--fs-3xl), 6vw, var(--fs-6xl)); letter-spacing: -0.03em; }
+h2 { font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl)); letter-spacing: -0.02em; }
+h3 { font-size: clamp(var(--fs-xl), 3vw, var(--fs-2xl)); }
+h4 { font-size: var(--fs-lg); }
+h5 { font-size: var(--fs-md); }
+h6 { font-size: var(--fs-base); }
+
+p { max-width: 68ch; }
+a { text-decoration: none; transition: color var(--dur-fast) var(--ease-default); }
+a:hover { color: var(--clr-accent); }
+code, pre { font-family: var(--font-mono); font-size: var(--fs-sm); }
+strong { font-weight: var(--fw-semibold); }
+em { font-style: italic; }
+::selection { background: var(--clr-accent); color: #fff; }
+.text-accent { color: var(--clr-accent); }
+.text-muted  { color: var(--clr-text-muted); }
+.text-sm     { font-size: var(--fs-sm); }
+.text-lg     { font-size: var(--fs-lg); }
+.text-mono   { font-family: var(--font-mono); }
