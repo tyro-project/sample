@@ -1,0 +1,22 @@
+{
+  "appName": "TaskFlow",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "A modern to-do list application",
+  "storageKeys": {
+    "tasks": "taskflow_tasks",
+    "theme": "taskflow_theme"
+  },
+  "categories": [
+    { "id": "work", "label": "Work", "emoji": "💼" },
+    { "id": "personal", "label": "Personal", "emoji": "👤" },
+    { "id": "shopping", "label": "Shopping", "emoji": "🛒" },
+    { "id": "health", "label": "Health", "emoji": "❤️" },
+    { "id": "education", "label": "Education", "emoji": "📚" }
+  ],
+  "priorities": [
+    { "id": "low", "label": "Low", "emoji": "🟢" },
+    { "id": "medium", "label": "Medium", "emoji": "🟡" },
+    { "id": "high", "label": "High", "emoji": "🔴" }
+  ]
+}

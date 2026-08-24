@@ -1,0 +1,22 @@
+[data-theme='light'] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-tertiary: #E2E8F0;
+  --bg-hover: #F1F5F9;
+
+  --text-primary: #1E293B;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-heading: #0F172A;
+
+  --border-color: #E2E8F0;
+  --border-light: #CBD5E1;
+
+  --input-bg: #FFFFFF;
+  --input-border: #E2E8F0;
+  --input-focus: #6366F1;
+
+  --card-bg: #FFFFFF;
+  --card-border: #E2E8F0;
+  --card-hover: #F1F5F9;
+}

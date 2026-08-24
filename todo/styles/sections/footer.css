@@ -1,0 +1,7 @@
+.app-footer {
+  border-top: 1px solid var(--border-color);
+  padding: var(--spacing-6) 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}

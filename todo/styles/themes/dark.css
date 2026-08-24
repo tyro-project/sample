@@ -1,0 +1,22 @@
+[data-theme='dark'] {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-tertiary: #334155;
+  --bg-hover: #1E293B;
+
+  --text-primary: #E2E8F0;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-heading: #F1F5F9;
+
+  --border-color: #334155;
+  --border-light: #475569;
+
+  --input-bg: #1E293B;
+  --input-border: #475569;
+  --input-focus: #6366F1;
+
+  --card-bg: #1E293B;
+  --card-border: #334155;
+  --card-hover: #334155;
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow - A modern, feature-rich to-do list app with local storage, filtering, and productivity stats." />
+  <title>TaskFlow | To-Do List App</title>
+  
+  <link rel="stylesheet" href="styles/base/reset.css" />
+  <link rel="stylesheet" href="styles/base/variables.css" />
+  <link rel="stylesheet" href="styles/base/typography.css" />
+  <link rel="stylesheet" href="styles/base/global.css" />
+  
+  <link rel="stylesheet" href="styles/themes/dark.css" />
+  <link rel="stylesheet" href="styles/themes/light.css" />
+  
+  <link rel="stylesheet" href="styles/utilities/animations.css" />
+  <link rel="stylesheet" href="styles/utilities/helpers.css" />
+  <link rel="stylesheet" href="styles/utilities/responsive.css" />
+  
+  <link rel="stylesheet" href="styles/components/buttons.css" />
+  <link rel="stylesheet" href="styles/components/cards.css" />
+  <link rel="stylesheet" href="styles/components/inputs.css" />
+  <link rel="stylesheet" href="styles/components/modals.css" />
+  <link rel="stylesheet" href="styles/components/badges.css" />
+  <link rel="stylesheet" href="styles/components/toast.css" />
+  
+  <link rel="stylesheet" href="styles/sections/header.css" />
+  <link rel="stylesheet" href="styles/sections/input-section.css" />
+  <link rel="stylesheet" href="styles/sections/filters.css" />
+  <link rel="stylesheet" href="styles/sections/task-list.css" />
+  <link rel="stylesheet" href="styles/sections/stats.css" />
+  <link rel="stylesheet" href="styles/sections/footer.css" />
+</head>
+<body>
+  <!-- Skip to main content -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="app-header" role="banner">
+    <div class="container header-content">
+      <div class="header-left">
+        <h1 class="app-title">
+          <span class="app-icon">✓</span> TaskFlow
+        </h1>
+        <p class="app-tagline">Stay organized, stay productive</p>
+      </div>
+      <div class="header-right">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
+          <span class="icon icon-sun">☀️</span>
+          <span class="icon icon-moon">🌙</span>
+        </button>
+        <button id="info-btn" class="icon-btn" aria-label="Information" title="About this app">
+          <span>ℹ️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" class="app-main">
+    <div class="container">
+
+      <!-- Input Section -->
+      <section class="input-section" aria-label="Add new task">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="form-group">
+            <input
+              type="text"
+              id="task-input"
+              class="task-input"
+              placeholder="Add a new task..."
+              autocomplete="off"
+              aria-label="New task input"
+              required
+            />
+            <div class="input-actions">
+              <select id="priority-select" class="priority-select" aria-label="Task priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+              <select id="category-select" class="category-select" aria-label="Task category">
+                <option value="work">Work</option>
+                <option value="personal" selected>Personal</option>
+                <option value="shopping">Shopping</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-add" aria-label="Add task">
+            <span class="btn-text">Add Task</span>
+            <span class="btn-icon">+</span>
+          </button>
+        </form>
+        <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section class="stats-section" aria-label="Task statistics">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">📋</span>
+            <div class="stat-info">
+              <span class="stat-label">Total</span>
+              <span class="stat-value" id="total-count">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🔄</span>
+            <div class="stat-info">
+              <span class="stat-label">Active</span>
+              <span class="stat-value" id="active-count">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <div class="stat-info">
+              <span class="stat-label">Completed</span>
+              <span class="stat-value" id="completed-count">0</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🔥</span>
+            <div class="stat-info">
+              <span class="stat-label">High Priority</span>
+              <span class="stat-value" id="high-priority-count">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <section class="search-section" aria-label="Search tasks">
+        <div class="search-container">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="🔍 Search tasks..."
+            aria-label="Search tasks"
+          />
+          <button id="clear-search-btn" class="clear-btn" aria-label="Clear search" hidden>✕</button>
+        </div>
+      </section>
+
+      <!-- Filter Section -->
+      <section class="filter-section" aria-label="Filter tasks">
+        <div class="filter-container">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">
+              All <span class="badge">0</span>
+            </button>
+            <button class="filter-btn" data-filter="active" aria-pressed="false">
+              Active <span class="badge">0</span>
+            </button>
+            <button class="filter-btn" data-filter="completed" aria-pressed="false">
+              Completed <span class="badge">0</span>
+            </button>
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="priority-high" aria-pressed="false">
+              🔴 High
+            </button>
+            <button class="filter-btn" data-filter="priority-medium" aria-pressed="false">
+              🟡 Medium
+            </button>
+            <button class="filter-btn" data-filter="priority-low" aria-pressed="false">
+              🟢 Low
+            </button>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="sort-btn" class="btn btn-outline btn-sm" aria-label="Sort tasks">
+            ↕️ Sort
+          </button>
+          <button id="clear-completed-btn" class="btn btn-outline btn-sm" aria-label="Clear completed tasks">
+            Clear Completed
+          </button>
+        </div>
+      </section>
+
+      <!-- Task List Section -->
+      <section class="task-list-section" aria-label="Tasks">
+        <div id="task-list" class="task-list" role="list" aria-label="Your tasks">
+          <div class="empty-state" aria-hidden="true">
+            <span class="empty-icon">📝</span>
+            <p>No tasks yet. Add one to get started! 🚀</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sort Modal -->
+      <div id="sort-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sort-title" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+          <h2 id="sort-title" class="modal-title">Sort Tasks</h2>
+          <div class="modal-body">
+            <button class="sort-option" data-sort="name-asc">A → Z</button>
+            <button class="sort-option" data-sort="name-desc">Z → A</button>
+            <button class="sort-option" data-sort="date-newest">Newest First</button>
+            <button class="sort-option" data-sort="date-oldest">Oldest First</button>
+            <button class="sort-option" data-sort="priority-high">Priority (High → Low)</button>
+            <button class="sort-option" data-sort="completed">Completed Last</button>
+          </div>
+          <button class="modal-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+      <!-- Edit Modal -->
+      <div id="edit-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+          <h2 id="edit-title" class="modal-title">Edit Task</h2>
+          <form id="edit-form" class="edit-form" novalidate>
+            <div class="form-group">
+              <label for="edit-input">Task Name</label>
+              <input type="text" id="edit-input" class="task-input" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-priority">Priority</label>
+              <select id="edit-priority" class="priority-select">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-category">Category</label>
+              <select id="edit-category" class="category-select">
+                <option value="work">Work</option>
+                <option value="personal">Personal</option>
+                <option value="shopping">Shopping</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+              <button type="button" class="btn btn-outline modal-close">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Info Modal -->
+      <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-lg">
+          <h2 id="info-title" class="modal-title">About TaskFlow</h2>
+          <div class="modal-body">
+            <h3>Welcome to TaskFlow 👋</h3>
+            <p>TaskFlow is a modern, feature-rich to-do list application built with vanilla HTML, CSS, and JavaScript.</p>
+            
+            <h4>✨ Features</h4>
+            <ul>
+              <li>✅ Create, edit, and delete tasks</li>
+              <li>📂 Organize by category (Work, Personal, Shopping, Health, Education)</li>
+              <li>🔴 Set task priorities (Low, Medium, High)</li>
+              <li>🔍 Search and filter tasks in real-time</li>
+              <li>📊 View task statistics at a glance</li>
+              <li>🎨 Dark/Light mode support</li>
+              <li>💾 All tasks saved automatically to browser storage</li>
+              <li>📱 Fully responsive mobile design</li>
+            </ul>
+
+            <h4>⌨️ Keyboard Shortcuts</h4>
+            <ul>
+              <li><kbd>Enter</kbd> - Add task (from input field)</li>
+              <li><kbd>Escape</kbd> - Close modals</li>
+              <li><kbd>Ctrl/Cmd + K</kbd> - Focus search</li>
+            </ul>
+
+            <h4>🚀 Tips</h4>
+            <ul>
+              <li>Click a task to mark it complete</li>
+              <li>Hover over a task to see edit and delete options</li>
+              <li>Use filters to view specific task types</li>
+              <li>Tasks are automatically saved to your browser</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.7;">
+              Built with ❤️ using HTML5, CSS3, and Vanilla JavaScript
+            </p>
+          </div>
+          <button class="modal-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils/storage.js"></script>
+  <script src="js/utils/dom.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/debounce.js"></script>
+  <script src="js/validators/input-validator.js"></script>
+  <script src="js/handlers/theme.js"></script>
+  <script src="js/handlers/modal.js"></script>
+  <script src="js/handlers/toast.js"></script>
+  <script src="js/components/task-manager.js"></script>
+  <script src="js/components/ui-manager.js"></script>
+  <script src="js/components/filter-manager.js"></script>
+  <script src="js/components/search-manager.js"></script>
+  <script src="js/components/sort-manager.js"></script>
+  <script src="js/components/stats-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

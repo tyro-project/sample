@@ -1,0 +1,137 @@
+.task-list-section {
+  margin-bottom: var(--spacing-8);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  animation: slideUp var(--transition-base);
+}
+
+.task-item:hover {
+  border-color: var(--color-primary);
+  background-color: var(--card-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.task-item.completed {
+  opacity: 0.6;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-checkbox {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.task-checkbox:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+.task-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.task-text {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.task-meta {
+  display: flex;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.task-priority {
+  font-size: var(--font-size-xs);
+}
+
+.task-category {
+  font-size: var(--font-size-xs);
+}
+
+.task-date {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.task-actions {
+  display: flex;
+  gap: var(--spacing-2);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.task-action-btn {
+  padding: var(--spacing-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.task-action-btn:hover {
+  background-color: var(--bg-secondary);
+}
+
+.task-action-btn.delete:hover {
+  color: var(--color-danger);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-12);
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: var(--spacing-4);
+}
+
+@media (max-width: 640px) {
+  .task-item {
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    opacity: 1;
+    position: absolute;
+    right: var(--spacing-4);
+  }
+
+  .task-item {
+    position: relative;
+  }
+}
