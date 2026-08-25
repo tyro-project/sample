@@ -38,6 +38,21 @@ function showFieldError(input, errorEl, message) {
   }
 }
 
+/**
+ * Escape HTML characters to prevent XSS
+ */
+function escapeHTML(text) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return String(text).replace(/[&<>"']/g, m => map[m]);
+}
+
 window.Validators      = Validators;
 window.validateField   = validateField;
 window.showFieldError  = showFieldError;
+window.escapeHTML      = escapeHTML;
