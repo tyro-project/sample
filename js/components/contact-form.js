@@ -74,7 +74,7 @@ const ContactForm = {
     try {
       // Simulate API call (replace with real endpoint)
       await new Promise(res => setTimeout(res, 1500));
-      Toast.show('Message sent! I'll get back to you within 24 hours. 🎉', 'success');
+      Toast.show('Message sent! I\'ll get back to you within 24 hours. 🎉', 'success');
       this.form.reset();
       if (this.charCount) this.charCount.textContent = '0 / 500';
     } catch (err) {
